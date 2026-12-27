@@ -1,30 +1,37 @@
-# .github/workflows/build.yml — GitHub Actions, Geode SDK 3.4.1
-name: Build
-on: [push, workflow_dispatch]
+name: Build AutoDeco AI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
 jobs:
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: geode-sdk/build-geode-mod@main
+      - name: Build Android 64-bit
+        id: build
+        uses: geode-sdk/build-geode-mod@main
         with:
-          target: Android
+          target: Android64
           sdk: v3.4.1
-          output: autodeco-ai-android.geode
       - uses: actions/upload-artifact@v4
         with:
-          name: autodeco-ai-android
-          path: autodeco-ai-android.geode
+          name: autodeco-ai-android64
+          path: ${{ steps.build.outputs.build-output }}
+
   ios:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: geode-sdk/build-geode-mod@main
+      - name: Build iOS
+        id: build
+        uses: geode-sdk/build-geode-mod@main
         with:
           target: iOS
           sdk: v3.4.1
-          output: autodeco-ai-ios.geode
       - uses: actions/upload-artifact@v4
         with:
           name: autodeco-ai-ios
-          path: autodeco-ai-ios.geode
+          path: ${{ steps.build.outputs.build-output }}
+concurrency: 
