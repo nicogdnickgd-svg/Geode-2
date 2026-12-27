@@ -1,4 +1,6 @@
+
 name: Build AutoDeco AI
+
 on:
   push:
     branches: [main]
@@ -6,32 +8,23 @@ on:
 
 jobs:
   android:
+    name: Build Android 64-bit
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Build Android 64-bit
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Geode mod
         id: build
         uses: geode-sdk/build-geode-mod@main
         with:
           target: Android64
           sdk: v3.4.1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: autodeco-ai-android64
-          path: ${{ steps.build.outputs.build-output }}
 
-  ios:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build iOS
-        id: build
-        uses: geode-sdk/build-geode-mod@main
+      - name: Upload mod
+        uses: actions/upload-artifact@v4
         with:
-          target: iOS
-          sdk: v3.4.1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: autodeco-ai-ios
+          name: AutoDeco-AI-Android
           path: ${{ steps.build.outputs.build-output }}
 concurrency: 
